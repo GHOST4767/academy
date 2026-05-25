@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Academy – Excellence in Education, Discipline, and Success</title>
+<meta name="description" content="Zenith Academy – Premier coaching institute in Udalguri, Assam. Expert faculty, modern learning methods, outstanding results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+  :root {
+    --navy: #050d1f;
+    --navy-mid: #0a1628;
+    --navy-light: #0f2040;
+    --purple: #2d1b69;
+    --purple-light: #4a2fa0;
+    --purple-bright: #7c3aed;
+    --cyan: #00d4ff;
+    --cyan-dim: #00a8cc;
+    --gold: #f5c842;
+    --gold-light: #ffd966;
+    --white: #ffffff;
+    --off-white: #e8edf5;
+    --text-muted: #8a9ab5;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glow-cyan: 0 0 40px rgba(0,212,255,0.3);
+    --glow-gold: 0 0 40px rgba(245,200,66,0.3);
+    --glow-purple: 0 0 60px rgba(124,58,237,0.4);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  
+  }
+
+   /* LOADER */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--navy);
+    z-index: 10000;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--cyan), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+  .loader-bar {
+    width: 200px; height: 2px;
+    background: rgba(255,255,255,0.1);
+    margin-top: 2rem; border-radius: 2px; overflow: hidden;
+  }
+  .loader-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple-bright), var(--cyan));
+    border-radius: 2px;
+    animation: loader-progress 2s ease forwards;
+  }
+  @keyframes loader-progress { from { width: 0; } to { width: 100%; } }
+  @keyframes pulse-glow {
+    0%,100% { filter: drop-shadow(0 0 10px rgba(0,212,255,0.5)); }
+    50% { filter: drop-shadow(0 0 30px rgba(0,212,255,0.9)); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(5,13,31,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 0.8rem 4rem;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--white), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--off-white); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--cyan);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple-bright), var(--cyan-dim));
+    color: var(--white) !important; padding: 0.55rem 1.4rem;
+    border-radius: 50px; font-weight: 600 !important;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    transition: transform 0.3s, box-shadow 0.3s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.6) !important; }
+  .nav-cta::after { display: none !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+  .hamburger span { width: 26px; height: 2px; background: var(--white); transition: 0.3s; border-radius: 2px; }
+
+  /* CANVAS PARTICLES */
+  #hero-canvas {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 1;
+  }
+
+  /* HERO */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80') center/cover no-repeat;
+    z-index: 0;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg,
+      rgba(5,13,31,0.92) 0%,
+      rgba(45,27,105,0.75) 40%,
+      rgba(5,13,31,0.88) 100%);
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index: 2;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.25), transparent 70%);
+    top: -100px; right: -100px;
+    animation: float-orb 8s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.15), transparent 70%);
+    bottom: 0; left: 10%;
+    animation: float-orb 10s ease-in-out infinite reverse;
+  }
+  @keyframes float-orb {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-40px) scale(1.05); }
+  }
+  .hero-content {
+    position: relative; z-index: 3;
+    text-align: center; max-width: 900px;
+    padding: 0 2rem;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(0,212,255,0.3);
+    background: rgba(0,212,255,0.06);
+    padding: 0.4rem 1.2rem; border-radius: 50px;
+    font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 2rem;
+    animation: fadeInDown 1s ease 0.5s both;
+    backdrop-filter: blur(10px);
+  }
+  .hero-badge::before { content: '★'; color: var(--gold); }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700; line-height: 1.08;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s ease 0.7s both;
+  }
+  .hero-headline .accent {
+    background: linear-gradient(135deg, var(--cyan), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(232,237,245,0.75); line-height: 1.7;
+    max-width: 620px; margin: 0 auto 3rem;
+    animation: fadeInUp 1s ease 0.9s both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeInUp 1s ease 1.1s both;
+  }
+  .btn-primary {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--purple-bright), var(--cyan-dim));
+    color: var(--white); border: none; padding: 0.9rem 2.5rem;
+    border-radius: 50px; font-size: 0.95rem; font-weight: 600;
+    cursor: none; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(124,58,237,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--cyan-dim), var(--purple-bright));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(124,58,237,0.7); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white); padding: 0.9rem 2.5rem;
+    border-radius: 50px; font-size: 0.95rem; font-weight: 500;
+    cursor: none; text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--cyan);
+    background: rgba(0,212,255,0.08);
+    transform: translateY(-3px);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 3; display: flex; flex-direction: column; align-items: center;
+    gap: 0.5rem; animation: fadeIn 1s ease 1.5s both;
+  }
+  .hero-scroll span { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+    animation: scroll-pulse 2s ease infinite;
+  }
+  @keyframes scroll-pulse {
+    0%,100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+  .hero-stats {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+    display: flex; justify-content: center; gap: 0;
+    background: rgba(5,13,31,0.6); backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    animation: fadeIn 1s ease 1.3s both;
+  }
+  .hero-stat {
+    padding: 1.2rem 3rem; text-align: center;
+    border-right: 1px solid var(--glass-border);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--cyan), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-stat-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* SECTIONS COMMON */
+  section { padding: 6rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 600; margin-bottom: 1rem;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; display: block;
+    height: 1px; width: 30px; background: var(--cyan);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700; line-height: 1.15; margin-bottom: 1.2rem;
+  }
+  .section-title .highlight {
+    background: linear-gradient(135deg, var(--purple-bright), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-desc {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.8; max-width: 560px;
+  }
+
+  /* GLASS CARD */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    transition: border-color 0.3s, transform 0.4s, box-shadow 0.4s;
+  }
+  .glass-card:hover {
+    border-color: rgba(0,212,255,0.25);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,212,255,0.08);
+  }
+
+  /* ABOUT */
+  #about { background: var(--navy-mid); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-image-wrap {
+    position: relative; border-radius: 24px; overflow: hidden;
+  }
+  .about-image-wrap::before {
+    content: ''; position: absolute;
+    inset: -2px; border-radius: 26px; z-index: -1;
+    background: linear-gradient(135deg, var(--purple-bright), var(--cyan));
+    padding: 2px;
+  }
+  .about-image-wrap img {
+    width: 100%; height: 520px; object-fit: cover;
+    border-radius: 22px; display: block;
+    filter: brightness(0.9);
+  }
+  .about-badge {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: rgba(5,13,31,0.85); backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); border-radius: 16px;
+    padding: 1.2rem 2rem; text-align: center; white-space: nowrap;
+  }
+  .about-badge-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .about-badge-text { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 1rem; border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--glass-border);
+    transition: background 0.3s;
+  }
+  .about-feat:hover { background: rgba(0,212,255,0.05); }
+  .about-feat-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 8px; background: rgba(0,212,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .about-feat-text h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .about-feat-text p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* WHY CHOOSE */
+  #why { background: var(--navy); }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .feature-card {
+    padding: 2.2rem 1.8rem; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(15,32,64,0.8), rgba(45,27,105,0.15));
+    border: 1px solid var(--glass-border);
+    transition: all 0.4s ease; position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .feature-card:hover {
+    border-color: rgba(0,212,255,0.2);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), var(--glow-cyan);
+    background: linear-gradient(135deg, rgba(15,32,64,0.9), rgba(45,27,105,0.3));
+  }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,212,255,0.1));
+    border: 1px solid rgba(124,58,237,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .feature-card:hover .feature-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: var(--glow-purple);
+  }
+  .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .feature-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+  .feature-num {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+    color: rgba(255,255,255,0.03); line-height: 1;
+  }
+
+  /* COURSES */
+  #courses { background: var(--navy-mid); }
+  .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .course-card {
+    border-radius: 20px; overflow: hidden;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    background: var(--navy-light);
+    transition: all 0.4s ease;
+  }
+  .course-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+  .course-card-top {
+    height: 180px; position: relative; overflow: hidden;
+  }
+  .course-card-top img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .course-card:hover .course-card-top img { transform: scale(1.08); }
+  .course-card-top::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, var(--navy-light));
+  }
+  .course-tag {
+    position: absolute; top: 1rem; left: 1rem; z-index: 1;
+    background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.3);
+    color: var(--cyan); font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 50px;
+    backdrop-filter: blur(10px);
+  }
+  .course-body { padding: 1.5rem; }
+  .course-body h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .course-body p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; }
+  .course-meta { display: flex; align-items: center; justify-content: space-between; }
+  .course-meta-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--text-muted); }
+  .course-btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--cyan); font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; transition: gap 0.3s;
+  }
+  .course-btn:hover { gap: 0.8rem; }
+  .course-glow-border {
+    position: absolute; inset: 0; border-radius: 20px;
+    border: 1px solid transparent;
+    background: linear-gradient(var(--navy-light), var(--navy-light)) padding-box,
+                linear-gradient(135deg, rgba(124,58,237,0), rgba(0,212,255,0.5), rgba(124,58,237,0)) border-box;
+    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+  }
+  .course-card:hover .course-glow-border { opacity: 1; }
+
+  /* ACHIEVEMENTS */
+  #achievements {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--purple) 50%, var(--navy) 100%);
+    position: relative; overflow: hidden;
+  }
+  #achievements::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .achievements-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .achievement-card {
+    text-align: center; padding: 2.5rem 1.5rem;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .achievement-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .achievement-icon {
+    font-size: 2.5rem; margin-bottom: 1rem;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+  .achievement-card:nth-child(2) .achievement-icon { animation-delay: 0.5s; }
+  .achievement-card:nth-child(3) .achievement-icon { animation-delay: 1s; }
+  .achievement-card:nth-child(4) .achievement-icon { animation-delay: 1.5s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .achievement-num {
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1; display: block;
+  }
+  .achievement-label { font-size: 0.85rem; color: rgba(255,255,255,0.65); margin-top: 0.5rem; letter-spacing: 0.05em; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--navy); }
+  .testimonials-wrapper { position: relative; overflow: hidden; margin-top: 3.5rem; }
+  .testimonials-track { display: flex; gap: 1.5rem; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .testimonial-card {
+    flex: 0 0 calc(33.33% - 1rem);
+    padding: 2rem; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(15,32,64,0.9), rgba(45,27,105,0.2));
+    border: 1px solid var(--glass-border);
+    position: relative;
+  }
+  .quote-mark {
+    font-size: 5rem; line-height: 0.5; color: rgba(0,212,255,0.15);
+    font-family: 'Cormorant Garamond', serif; font-weight: 700;
+    position: absolute; top: 1.5rem; right: 1.5rem;
+  }
+  .stars { display: flex; gap: 0.2rem; margin-bottom: 1rem; }
+  .star { color: var(--gold); font-size: 0.9rem; }
+  .testimonial-text {
+    font-size: 0.95rem; line-height: 1.75;
+    color: rgba(232,237,245,0.85); margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 0.9rem; }
+  .author-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-bright), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--white); flex-shrink: 0;
+  }
+  .author-name { font-weight: 600; font-size: 0.9rem; }
+  .author-role { font-size: 0.78rem; color: var(--text-muted); }
+  .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+  .carousel-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    color: var(--white); cursor: none; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s; backdrop-filter: blur(10px);
+  }
+  .carousel-btn:hover { background: rgba(0,212,255,0.1); border-color: var(--cyan); color: var(--cyan); }
+  .carousel-dots { display: flex; gap: 0.5rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glass-border); cursor: none; transition: all 0.3s; }
+  .dot.active { background: var(--cyan); width: 24px; border-radius: 4px; }
+
+  /* GALLERY */
+  #gallery { background: var(--navy-mid); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem; margin-top: 3.5rem;
+  }
+  .gallery-item {
+    border-radius: 14px; overflow: hidden;
+    position: relative; cursor: none;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(5) { grid-column: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; min-height: 180px; transition: transform 0.6s ease; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,13,31,0.8), transparent);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 1.2rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); }
+
+  /* CONTACT */
+  #contact { background: var(--navy); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; margin-top: 3.5rem; align-items: start; }
+  .contact-info-card {
+    padding: 2.5rem;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(15,32,64,0.8), rgba(45,27,105,0.2));
+    border: 1px solid var(--glass-border);
+    height: fit-content;
+  }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 2rem; }
+  .contact-item:last-child { margin-bottom: 0; }
+  .contact-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 12px; background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .contact-item:hover .contact-icon { background: rgba(0,212,255,0.15); transform: scale(1.1); }
+  .contact-item-text h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan); margin-bottom: 0.3rem; }
+  .contact-item-text p { font-size: 0.95rem; line-height: 1.6; color: var(--off-white); }
+  .map-container {
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--glass-border);
+    position: relative;
+  }
+  .map-container iframe { width: 100%; height: 420px; border: none; display: block; filter: invert(0.85) hue-rotate(180deg) saturate(0.7); }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem; }
+  .hours-item { font-size: 0.85rem; color: var(--text-muted); }
+  .hours-item span { color: var(--gold); font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: #020912;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 4rem 0 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin: 1rem 0 1.5rem; max-width: 280px; }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--white), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .social-links { display: flex; gap: 0.8rem; }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; text-decoration: none; color: var(--text-muted);
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: rgba(0,212,255,0.1); border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--off-white); margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a {
+    color: var(--text-muted); text-decoration: none; font-size: 0.88rem;
+    transition: color 0.3s, padding-left 0.3s;
+    display: inline-block;
+  }
+  .footer-links a:hover { color: var(--cyan); padding-left: 4px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.82rem; color: var(--text-muted); }
+  .footer-bottom .gold { color: var(--gold); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.3), rgba(124,58,237,0.3), transparent);
+  }
+
+  /* RATING BADGE */
+  .rating-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,200,66,0.1); border: 1px solid rgba(245,200,66,0.3);
+    padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.82rem; color: var(--gold);
+    margin-top: 1rem; font-weight: 600;
+  }
+
+  /* MOBILE NAV MENU */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0;
+    background: rgba(5,13,31,0.97); backdrop-filter: blur(20px);
+    z-index: 999; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Syne', sans-serif; font-size: 1.5rem; color: var(--white); text-decoration: none; font-weight: 700; }
+  .mobile-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; color: var(--white); font-size: 2rem; cursor: none; }
+
+  /* ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--purple-bright), var(--cyan)); border-radius: 5px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    nav.scrolled { padding: 0.7rem 2rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .courses-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+    .gallery-item:nth-child(5) { grid-column: span 1; }
+  }
+  @media (max-width: 640px) {
+    .features-grid, .courses-grid { grid-template-columns: 1fr; }
+    .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .testimonial-card { flex: 0 0 100%; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    section { padding: 4rem 0; }
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  nav,
+  nav.scrolled {
+    padding: 1rem 1rem;
+    width: 100%;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.2rem, 9vw, 3.2rem);
+  }
+
+  .hero-sub {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .about-image-wrap img {
+    height: auto;
+    max-height: 420px;
+  }
+
+  .about-badge {
+    width: 90%;
+    white-space: normal;
+    left: 50%;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info-card,
+  .testimonial-card,
+  .feature-card,
+  .course-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+}
+  
+@media (max-width: 768px) {
+  .achievements-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Z</div>
+  <div style="font-family:'Syne',sans-serif;font-size:1rem;color:var(--text-muted);margin-top:0.5rem;letter-spacing:0.3em;text-transform:uppercase;">Zenith Academy</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Zenith<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#achievements">Results</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#why" onclick="closeMobile()">Why Us</a>
+  <a href="#courses" onclick="closeMobile()">Courses</a>
+  <a href="#achievements" onclick="closeMobile()">Results</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Udalguri's Premier Coaching Institute</div>
+    <h1 class="hero-headline">
+      Empowering Students.<br><span class="accent">Building Futures.</span>
+    </h1>
+    <p class="hero-sub">Zenith Academy – Excellence in Education, Discipline, and Success. Where every student's potential reaches its peak.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><span>🎓 Enroll Now</span></a>
+      <a href="#contact" class="btn-secondary">Contact Us →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num counter" data-target="1000">0</div><div class="hero-stat-label">Students Trained</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">95<span style="-webkit-text-fill-color:inherit">%</span></div><div class="hero-stat-label">Success Rate</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">10<span style="-webkit-text-fill-color:inherit">+</span></div><div class="hero-stat-label">Expert Teachers</div></div>
+    <div class="hero-stat"><div class="hero-stat-num"><span style="-webkit-text-fill-color:inherit">★</span> 5.0</div><div class="hero-stat-label">Rating</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap" data-aos="fade-right" data-aos-duration="900">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80" alt="Students learning at Zenith Academy">
+        <div class="about-badge">
+          <span class="about-badge-num">5.0 ★</span>
+          <span class="about-badge-text">Google Rated</span>
+        </div>
+      </div>
+      <div data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Building Academic <span class="highlight">Excellence</span> Since Day One</h2>
+        <p class="section-desc">Zenith Academy is Udalguri's most trusted coaching institute, dedicated to transforming students into confident achievers. Our disciplined, result-oriented approach has helped hundreds of students reach their academic pinnacle.</p>
+        <div class="rating-badge">★★★★★ &nbsp;5.0 Rating · Golma-Kahibari Rd, Udalguri</div>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="about-feat-icon">🎯</div>
+            <div class="about-feat-text"><h4>Mission-Driven</h4><p>Every child deserves to reach their zenith</p></div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">👨‍🏫</div>
+            <div class="about-feat-text"><h4>Expert Faculty</h4><p>Experienced, passionate educators</p></div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">📈</div>
+            <div class="about-feat-text"><h4>Proven Results</h4><p>Consistent academic excellence</p></div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">🕐</div>
+            <div class="about-feat-text"><h4>Flexible Timings</h4><p>6:00 AM – 8:00 PM, 7 days a week</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 1rem" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center">Why Choose Us</div>
+      <h2 class="section-title">The Zenith <span class="highlight">Difference</span></h2>
+      <p class="section-desc" style="margin:0 auto">We don't just teach — we inspire, guide, and transform.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-num">01</div>
+        <div class="feature-icon">🧠</div>
+        <h3>Expert Faculty</h3>
+        <p>Our teachers are subject matter experts with years of classroom experience and proven track records of student success.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="feature-num">02</div>
+        <div class="feature-icon">📚</div>
+        <h3>Quality Education</h3>
+        <p>Comprehensive curriculum aligned with board and competitive exam standards, ensuring complete academic coverage.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="feature-num">03</div>
+        <div class="feature-icon">💡</div>
+        <h3>Modern Methods</h3>
+        <p>Interactive teaching techniques, concept-based learning, and technology-assisted sessions for deeper understanding.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="feature-num">04</div>
+        <div class="feature-icon">🎯</div>
+        <h3>Individual Attention</h3>
+        <p>Small batch sizes ensure every student receives personal guidance, doubt-clearing support, and tailored feedback.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="320">
+        <div class="feature-num">05</div>
+        <div class="feature-icon">🏆</div>
+        <h3>Strong Results</h3>
+        <p>Year after year, our students achieve outstanding marks in board exams, competitive tests, and college admissions.</p>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-num">06</div>
+        <div class="feature-icon">🕐</div>
+        <h3>Flexible Timings</h3>
+        <p>Open 7 days a week from 6:00 AM to 8:00 PM — schedule batches that suit your routine and learning pace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 1rem" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center">Our Programs</div>
+      <h2 class="section-title">Courses <span class="highlight">Designed</span> to Succeed</h2>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="course-card-top">
+          <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80" alt="School Tuition">
+          <div class="course-tag">Foundation</div>
+        </div>
+        <div class="course-glow-border"></div>
+        <div class="course-body">
+          <h3>School Tuition</h3>
+          <p>Comprehensive coaching for Classes VI–XII covering all core subjects with board-focused preparation.</p>
+          <div class="course-meta">
+            <div class="course-meta-item">📅 Year-Round</div>
+            <a href="#contact" class="course-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="course-card-top">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" alt="Competitive Exams">
+          <div class="course-tag">Advanced</div>
+        </div>
+        <div class="course-glow-border"></div>
+        <div class="course-body">
+          <h3>Competitive Exam Prep</h3>
+          <p>Targeted preparation for NEET, JEE, SEBA, CBSE and government recruitment examinations.</p>
+          <div class="course-meta">
+            <div class="course-meta-item">📅 Batch-Based</div>
+            <a href="#contact" class="course-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="course-card-top">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Subject Coaching">
+          <div class="course-tag">Specialist</div>
+        </div>
+        <div class="course-glow-border"></div>
+        <div class="course-body">
+          <h3>Subject Coaching</h3>
+          <p>Focused one-subject coaching in Mathematics, Science, English, or Social Studies by expert teachers.</p>
+          <div class="course-meta">
+            <div class="course-meta-item">📅 Flexible</div>
+            <a href="#contact" class="course-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="course-card-top">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Foundation Courses">
+          <div class="course-tag">Junior</div>
+        </div>
+        <div class="course-glow-border"></div>
+        <div class="course-body">
+          <h3>Foundation Courses</h3>
+          <p>Early academic foundation for Class I–V students. Building strong fundamentals in a nurturing environment.</p>
+          <div class="course-meta">
+            <div class="course-meta-item">📅 Year-Round</div>
+            <a href="#contact" class="course-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-aos="fade-up" data-aos-delay="320">
+        <div class="course-card-top">
+          <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=80" alt="Skill Development">
+          <div class="course-tag">Skills</div>
+        </div>
+        <div class="course-glow-border"></div>
+        <div class="course-body">
+          <h3>Skill Development</h3>
+          <p>Communication, critical thinking, problem-solving, and study-skills workshops for holistic growth.</p>
+          <div class="course-meta">
+            <div class="course-meta-item">📅 Weekend</div>
+            <a href="#contact" class="course-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-aos="fade-up" data-aos-delay="400" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(0,212,255,0.08));border-color:rgba(0,212,255,0.2);">
+        <div class="course-card-top" style="background:linear-gradient(135deg,var(--purple),var(--navy-light));display:flex;align-items:center;justify-content:center;height:180px;">
+          <div style="text-align:center">
+            <div style="font-size:3rem">🎓</div>
+            <div style="font-size:0.9rem;color:var(--cyan);font-weight:600;margin-top:0.5rem">Custom Programs</div>
+          </div>
+        </div>
+        <div class="course-glow-border"></div>
+        <div class="course-body">
+          <h3>Personalised Coaching</h3>
+          <p>One-on-one sessions tailored to individual learning needs, pace, and specific academic goals.</p>
+          <div class="course-meta">
+            <div class="course-meta-item">📅 On-Demand</div>
+            <a href="#contact" class="course-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto 3.5rem" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center">Our Numbers</div>
+      <h2 class="section-title">Results That <span class="highlight">Speak</span></h2>
+      <p class="section-desc" style="margin:0 auto;color:rgba(232,237,245,0.65)">Every number represents a student whose life we've helped shape.</p>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="0">
+        <span class="achievement-icon">🎓</span>
+        <span class="achievement-num counter" data-target="1000" data-suffix="+">0</span>
+        <div class="achievement-label">Students Trained</div>
+      </div>
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="100">
+        <span class="achievement-icon">🏆</span>
+        <span class="achievement-num counter" data-target="95" data-suffix="%">0</span>
+        <div class="achievement-label">Success Rate</div>
+      </div>
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="200">
+        <span class="achievement-icon">👨‍🏫</span>
+        <span class="achievement-num counter" data-target="10" data-suffix="+">0</span>
+        <div class="achievement-label">Expert Teachers</div>
+      </div>
+      <div class="achievement-card" data-aos="zoom-in" data-aos-delay="300">
+        <span class="achievement-icon">⭐</span>
+        <span class="achievement-num">5.0</span>
+        <div class="achievement-label">Google Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center">Student Stories</div>
+      <h2 class="section-title">What Our <span class="highlight">Students</span> Say</h2>
+    </div>
+    <div class="testimonials-wrapper" data-aos="fade-up" data-aos-delay="100">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="testimonial-text">Zenith Academy completely transformed my approach to studying. The teachers here are incredibly patient and explain every concept with clarity. My board exam scores improved dramatically!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div><div class="author-name">Ritika Bora</div><div class="author-role">Class XII · Board Topper</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="testimonial-text">The competitive exam coaching here is exceptional. The systematic approach to NEET preparation helped me crack it in my first attempt. Best decision I ever made!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,var(--gold),var(--purple-bright))">A</div>
+            <div><div class="author-name">Arnav Sharma</div><div class="author-role">NEET Qualifier 2024</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="testimonial-text">As a parent, I couldn't be happier. The teachers give personal attention to every student. My son's confidence and grades have soared since joining Zenith Academy.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,var(--cyan-dim),var(--purple))">P</div>
+            <div><div class="author-name">Priyanka Das</div><div class="author-role">Parent · Class X</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="testimonial-text">Zenith Academy's flexible timing was perfect for me. Despite being busy with school activities, I could attend evening batches. Scored 94% in Maths thanks to the faculty here!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#e74c3c,var(--purple-bright))">S</div>
+            <div><div class="author-name">Sourav Kalita</div><div class="author-role">Class XI · Science Stream</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="testimonial-text">The doubt-clearing sessions are extremely helpful. No question is too small here — every student is heard and helped. The discipline they instill has shaped my overall character.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#27ae60,var(--cyan-dim))">M</div>
+            <div><div class="author-name">Mousumi Nath</div><div class="author-role">Class X · SEBA Topper</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="testimonial-text">Joining Zenith Academy for foundation classes was the best start I could give my daughter. She's more confident, curious, and loves learning. Truly a premium experience for Udalguri!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,var(--gold),var(--cyan-dim))">D</div>
+            <div><div class="author-name">Dipjyoti Borah</div><div class="author-role">Parent · Class V</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prev-btn" aria-label="Previous">←</button>
+      <div class="carousel-dots" id="carousel-dots"></div>
+      <button class="carousel-btn" id="next-btn" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center">Our Campus</div>
+      <h2 class="section-title">Life at <span class="highlight">Zenith</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="Classroom learning">
+        <div class="gallery-overlay"><span>Classroom Sessions</span></div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80" alt="Students studying">
+        <div class="gallery-overlay"><span>Group Study</span></div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="160">
+        <img src="https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?w=600&q=80" alt="Achievement">
+        <div class="gallery-overlay"><span>Student Success</span></div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="240">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" alt="Books">
+        <div class="gallery-overlay"><span>Learning Resources</span></div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="320">
+        <img src="https://images.unsplash.com/photo-1601158935942-52255782d322?w=800&q=80" alt="Teaching">
+        <div class="gallery-overlay"><span>Expert Teaching</span></div>
+      </div>
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+        <img src="https://images.unsplash.com/photo-1508780709619-79562169bc64?w=600&q=80" alt="Students achievement">
+        <div class="gallery-overlay"><span>Award Ceremony</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto" data-aos="fade-up">
+      <div class="section-label" style="justify-content:center">Get In Touch</div>
+      <h2 class="section-title">Start Your <span class="highlight">Journey</span> Today</h2>
+      <p class="section-desc" style="margin:0 auto">Visit us or call to enroll. Our team is ready to guide your child toward excellence.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-card" data-aos="fade-right" data-aos-delay="100">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <h4>Address</h4>
+            <p>Golma-Kahibari Rd, Chowk<br>Udalguri, Assam 784509, India</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <h4>Phone</h4>
+            <p><a href="tel:+919508701549" style="color:var(--cyan);text-decoration:none">+91 95087 01549</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-item-text">
+            <h4>Working Hours</h4>
+            <div class="hours-grid">
+              <div class="hours-item">Mon – Sun</div>
+              <div class="hours-item"><span>6:00 AM – 8:00 PM</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⭐</div>
+          <div class="contact-item-text">
+            <h4>Rating</h4>
+            <p style="color:var(--gold);font-weight:600">★★★★★ 5.0 · Google Verified</p>
+          </div>
+        </div>
+        <a href="tel:+919508701549" class="btn-primary" style="width:100%;text-align:center;display:block;margin-top:0.5rem">
+          <span>📞 Call Now – Enroll Today</span>
+        </a>
+      </div>
+      <div class="map-container" data-aos="fade-left" data-aos-delay="200">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3584.6789!2d92.0942!3d26.7594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375ae1f1b5a5a5a5%3A0x5a5a5a5a5a5a5a5a!2sUdalguri%2C%20Assam%20784509!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Zenith Academy Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">Zenith Academy</a>
+        <p>Empowering students to reach their academic zenith through disciplined learning, expert teaching, and a commitment to excellence.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Instagram" style="font-style:italic">ig</a>
+          <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">w</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#courses">Our Courses</a></li>
+          <li><a href="#achievements">Results</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="#courses">School Tuition</a></li>
+          <li><a href="#courses">Competitive Exams</a></li>
+          <li><a href="#courses">Subject Coaching</a></li>
+          <li><a href="#courses">Foundation Course</a></li>
+          <li><a href="#courses">Skill Development</a></li>
+          <li><a href="#courses">Personal Coaching</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="#">Golma-Kahibari Rd, Udalguri</a></li>
+          <li><a href="tel:+919508701549">+91 95087 01549</a></li>
+          <li><a href="#">Mon–Sun: 6AM – 8PM</a></li>
+          <li><a href="#">★★★★★ 5.0 Rating</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span class="gold">Zenith Academy</span>. All rights reserved. · Udalguri, Assam, India</p>
+      <p style="font-size:0.78rem;color:rgba(138,154,181,0.5)">Excellence in Education</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2200);
+});
+
+// AOS
+AOS.init({ duration: 800, once: true, offset: 80 });
+
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.add('open');
+});
+document.getElementById('mobile-close').addEventListener('click', closeMobile);
+function closeMobile() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// CANVAS PARTICLES
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.5 ? '0,212,255' : '124,58,237';
+  }
+  update() {
+    this.x += this.speedX; this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+    ctx.fill();
+  }
+}
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  // draw lines between close particles
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(0,212,255,${0.06 * (1 - dist/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// COUNTERS
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 2000;
+  const start = performance.now();
+  function update(time) {
+    const elapsed = time - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target + suffix;
+  }
+  requestAnimationFrame(update);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObserver.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// TESTIMONIALS CAROUSEL
+const track = document.getElementById('testimonials-track');
+const cards = track.querySelectorAll('.testimonial-card');
+const dotsContainer = document.getElementById('carousel-dots');
+let currentSlide = 0;
+let slidesPerView = window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+const totalSlides = cards.length - slidesPerView + 1;
+
+function createDots() {
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+}
+createDots();
+
+function goTo(n) {
+  currentSlide = Math.max(0, Math.min(n, totalSlides - 1));
+  const cardWidth = cards[0].offsetWidth + 24;
+  track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+document.getElementById('prev-btn').addEventListener('click', () => goTo(currentSlide - 1));
+document.getElementById('next-btn').addEventListener('click', () => goTo(currentSlide + 1));
+
+// Auto-play carousel
+setInterval(() => { goTo((currentSlide + 1) % totalSlides); }, 5000);
+
+window.addEventListener('resize', () => {
+  slidesPerView = window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  createDots(); goTo(0);
+});
+
+// PARALLAX HERO
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('hero');
+  const scrolled = window.scrollY;
+  const bg = hero.querySelector('.hero-bg');
+  if (bg) bg.style.transform = `translateY(${scrolled * 0.3}px)`;
+});
+</script>
+</body>
+</html>
